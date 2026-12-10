@@ -6,6 +6,16 @@ Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 adhère au [Semantic Versioning](https://semver.org/lang/fr/). Chaque version correspond à un
 tag Git ; `[Unreleased]` regroupe ce qui est commité mais pas encore tagué.
 
+## [0.2.11] - 2026-12-10
+
+### Changed
+
+- `ModuleAssetLoader` : sur le front, les scripts des modules ne dépendent plus que de ce que
+  déclare leur fichier `*.asset.php` généré par le build. `jquery` et `wp-element` ne sont
+  plus ajoutés d'office, ce qui chargeait jQuery, React et ReactDOM sur toutes les pages.
+  Un module front qui utilise `window.jQuery` ou `wp.element` sans les importer doit
+  désormais les déclarer (import, ou dépendance ajoutée par l'extension). Admin inchangé.
+
 ## [0.2.10] - 2026-11-23
 
 ### Fixed

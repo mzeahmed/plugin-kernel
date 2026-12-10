@@ -216,7 +216,14 @@ class ModuleAssetLoader
             ? require $assetFile
             : ['dependencies' => []];
 
-        $deps = array_merge($asset['dependencies'] ?? [], ['jquery', 'wp-element']);
+        // Front : uniquement les dépendances déclarées par le build (*.asset.php). Imposer
+        // jquery/wp-element chargeait jQuery, React et ReactDOM sur toutes les pages publiques,
+        // même pour un module qui ne s'en sert pas. Admin : comportement inchangé.
+        $deps = $asset['dependencies'] ?? [];
+
+        if ($isAdmin) {
+            $deps = array_merge($deps, ['jquery', 'wp-element']);
+        }
 
         foreach ($files as $file) {
             self::enqueueFile($module, $file, $deps, $context);
