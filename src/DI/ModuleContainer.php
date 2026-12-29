@@ -145,7 +145,7 @@ readonly class ModuleContainer implements ContainerInterface
      */
     public function __call(string $name, array $arguments): mixed
     {
-        return $this->inner->$name(...$arguments);
+        return $this->inner->{$name}(...$arguments);
     }
 
     /**

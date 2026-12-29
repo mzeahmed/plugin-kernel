@@ -117,7 +117,7 @@ class AjaxRouter
             $request = $_REQUEST;
             $requestClass = $this->ajaxRequestClass;
             $ajaxRequest = new $requestClass($request);
-            $response = $queue->run($request, fn () => $controller->$action($ajaxRequest));
+            $response = $queue->run($request, fn () => $controller->{$action}($ajaxRequest));
 
             if ($response instanceof AjaxResponse) {
                 $response->send();
